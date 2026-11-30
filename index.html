@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="top">
+  <h1>Music Player</h1>
+  <p>Search original movie songs in your language and play them.</p>
+</header>
+
+<main class="app">
+  <!-- NOW PLAYING -->
+  <section class="now" id="now" aria-label="Now playing">
+    <div class="art-wrap">
+      <img id="art" alt="Album cover" width="600" height="600">
+      <span class="badge" id="badge">Pick a song</span>
+    </div>
+    <div class="meta">
+      <h2 id="title">Nothing playing</h2>
+      <p id="artist">Search or choose a song from the list</p>
+      <p id="album" class="album"></p>
+      <p id="desc" class="desc"></p>
+    </div>
+
+    <div class="progress-row">
+      <span id="current">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="shuffle" class="small" aria-label="Shuffle" aria-pressed="false" title="Shuffle">&#8644;</button>
+      <button id="prev" aria-label="Previous song">&#9198;</button>
+      <button id="play" class="big" aria-label="Play">&#9654;</button>
+      <button id="next" aria-label="Next song">&#9197;</button>
+      <button id="repeat" class="small" aria-label="Repeat" aria-pressed="false" title="Repeat song">&#8635;</button>
+    </div>
+
+    <div class="volume-row">
+      <button id="mute" class="small" aria-label="Mute">&#128266;</button>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+    </div>
+    <div class="extras">
+      <label class="auto"><input type="checkbox" id="autoplay" checked> Autoplay next song</label>
+      <span class="links"><a id="full" class="full" href="#" target="_blank" rel="noopener" hidden>Open full song</a><a id="yt" class="full" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a></span>
+    </div>
+  </section>
+
+  <!-- SEARCH + PLAYLIST -->
+  <section class="browse" aria-label="Find songs">
+    <form id="searchForm" role="search">
+      <input type="search" id="q" placeholder="Search a movie, song or singer (e.g. Anirudh)" aria-label="Search songs" autocomplete="off">
+      <button type="submit" class="go">Search</button>
+    </form>
+
+    <p class="label" id="langLabel">Language</p>
+    <div class="langs" id="langs" role="radiogroup" aria-labelledby="langLabel"></div>
+
+    <div class="list-head">
+      <h3 id="listTitle">Playlist</h3>
+      <span id="count"></span>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <ul class="playlist" id="playlist"></ul>
+    <p class="note">Songs come from free music APIs (iTunes, Deezer) and play as 30-second previews. Use "Open full song" or "Watch on YouTube" for the whole track.</p>
+  </section>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="player.js?v=4"></script>
+</body>
+</html>
